@@ -23,8 +23,8 @@ Each separate module is now a preset under **List presets**:
 **Not included:** Stats, Tree, View Limits.
 
 ## Benefits
-- One module to configure: text, layout, count and display in one place instead of seven forms.
-- Include subcategories (with depth) for every preset; previously only in Related.
+- **Easier to change on the website.** One module with a "List presets" dropdown replaces several modules. Switch a list from Latest to Top, Featured or Random in one click, without creating, copying or moving modules. Texts, layout, count and display are set in one place, and a change is made once instead of in each module.
+- **Include subcategories** (with depth) for every preset; previously only available in Related.
 - Choose the sort field and direction per preset.
 - "Featured only" filter for every preset except Featured.
 - Minimum rating for Rated.
