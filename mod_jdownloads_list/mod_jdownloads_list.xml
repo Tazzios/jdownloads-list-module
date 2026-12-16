@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>jDownloads List</name>
+    <author>Arno Betz</author>
+    <creationDate>2026-12-16</creationDate>
+    <copyright>(C) 2009-2026 Arno Betz. All rights reserved.</copyright>
+    <license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
+    <authorEmail>info@jdownloads.com</authorEmail>
+    <authorUrl>www.jDownloads.com</authorUrl>
+    <version>5.0.0</version>
+    <description>MOD_JDOWNLOADS_LIST_XML_DESCRIPTION</description>
+    <files>
+        <filename module="mod_jdownloads_list">mod_jdownloads_list.php</filename>
+        <filename>mod_jdownloads_list.xml</filename>
+        <folder>tmpl</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+        <folder>mod_jdownloads_images</folder>
+    </files>
+    <config>
+        <fields name="params">
+
+            <!-- ============================ Basic ============================ -->
+            <fieldset name="basic">
+                <field name="modus" type="list" default="latest" label="MOD_JDOWNLOADS_LIST_MODUS" description="MOD_JDOWNLOADS_LIST_MODUS_DESC">
+                    <option value="latest">MOD_JDOWNLOADS_LIST_MODUS_LATEST</option>
+                    <option value="last_updated">MOD_JDOWNLOADS_LIST_MODUS_LAST_UPDATED</option>
+                    <option value="featured">MOD_JDOWNLOADS_LIST_MODUS_FEATURED</option>
+                    <option value="top">MOD_JDOWNLOADS_LIST_MODUS_TOP</option>
+                    <option value="random">MOD_JDOWNLOADS_LIST_MODUS_RANDOM</option>
+                    <option value="most_recently_downloaded">MOD_JDOWNLOADS_LIST_MODUS_MOST_RECENTLY_DOWNLOADED</option>
+                    <option value="rated">MOD_JDOWNLOADS_LIST_MODUS_RATED</option>
+                    <option value="related">MOD_JDOWNLOADS_LIST_MODUS_RELATED</option>
+                </field>
+                <field name="note_related" type="note" class="alert alert-info" showon="modus:related" description="MOD_JDOWNLOADS_LIST_NOTE_RELATED" />
+                <field name="note_log" type="note" class="alert alert-info" showon="modus:most_recently_downloaded" description="MOD_JDOWNLOADS_LIST_NOTE_LOG" />
+                <field name="note_head_sorting" type="note" label="MOD_JDOWNLOADS_LIST_HEAD_SORTING" />
+                <field name="download_ordering" type="list" default="a.created" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_DESC" showon="modus:latest,featured">
+                    <option value="a.created">MOD_JDOWNLOADS_LIST_ORDER_CREATED_DATE</option>
+                    <option value="a.ordering">MOD_JDOWNLOADS_LIST_ORDER_MANAGER</option>
+                    <option value="a.downloads">MOD_JDOWNLOADS_LIST_ORDER_HITS</option>
+                    <option value="a.title">MOD_JDOWNLOADS_LIST_ORDER_TITLE</option>
+                    <option value="a.id">MOD_JDOWNLOADS_LIST_ORDER_ID</option>
+                    <option value="a.alias">MOD_JDOWNLOADS_LIST_ORDER_ALIAS</option>
+                    <option value="a.modified">MOD_JDOWNLOADS_LIST_ORDER_MODIFIED_DATE</option>
+                    <option value="rand()">MOD_JDOWNLOADS_LIST_ORDER_RANDOM</option>
+                </field>
+                <field name="download_ordering_top" type="list" default="a.downloads" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_DESC" showon="modus:top">
+                    <option value="a.downloads">MOD_JDOWNLOADS_LIST_ORDER_HITS</option>
+                    <option value="a.created">MOD_JDOWNLOADS_LIST_ORDER_CREATED_DATE</option>
+                    <option value="a.ordering">MOD_JDOWNLOADS_LIST_ORDER_MANAGER</option>
+                    <option value="a.title">MOD_JDOWNLOADS_LIST_ORDER_TITLE</option>
+                    <option value="a.id">MOD_JDOWNLOADS_LIST_ORDER_ID</option>
+                    <option value="a.alias">MOD_JDOWNLOADS_LIST_ORDER_ALIAS</option>
+                    <option value="a.modified">MOD_JDOWNLOADS_LIST_ORDER_MODIFIED_DATE</option>
+                    <option value="rand()">MOD_JDOWNLOADS_LIST_ORDER_RANDOM</option>
+                </field>
+                <field name="download_ordering_updated" type="list" default="a.modified" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_DESC" showon="modus:last_updated">
+                    <option value="a.modified">MOD_JDOWNLOADS_LIST_ORDER_MODIFIED_DATE</option>
+                    <option value="a.ordering">MOD_JDOWNLOADS_LIST_ORDER_MANAGER</option>
+                    <option value="a.downloads">MOD_JDOWNLOADS_LIST_ORDER_HITS</option>
+                    <option value="a.title">MOD_JDOWNLOADS_LIST_ORDER_TITLE</option>
+                    <option value="a.id">MOD_JDOWNLOADS_LIST_ORDER_ID</option>
+                    <option value="a.alias">MOD_JDOWNLOADS_LIST_ORDER_ALIAS</option>
+                    <option value="a.created">MOD_JDOWNLOADS_LIST_ORDER_CREATED_DATE</option>
+                    <option value="rand()">MOD_JDOWNLOADS_LIST_ORDER_RANDOM</option>
+                </field>
+                <field name="download_ordering_related" type="list" default="a.title" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_DESC" showon="modus:related">
+                    <option value="a.title">MOD_JDOWNLOADS_LIST_ORDER_TITLE</option>
+                    <option value="a.ordering">MOD_JDOWNLOADS_LIST_ORDER_MANAGER</option>
+                    <option value="a.downloads">MOD_JDOWNLOADS_LIST_ORDER_HITS</option>
+                    <option value="a.id">MOD_JDOWNLOADS_LIST_ORDER_ID</option>
+                    <option value="a.alias">MOD_JDOWNLOADS_LIST_ORDER_ALIAS</option>
+                    <option value="a.created">MOD_JDOWNLOADS_LIST_ORDER_CREATED_DATE</option>
+                    <option value="a.modified">MOD_JDOWNLOADS_LIST_ORDER_MODIFIED_DATE</option>
+                    <option value="rand()">MOD_JDOWNLOADS_LIST_ORDER_RANDOM</option>
+                </field>
+                <field name="download_ordering_rated" type="list" default="ratenum" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_RATED_DESC" showon="modus:rated">
+                    <option value="ratenum">MOD_JDOWNLOADS_LIST_ORDER_RATENUM</option>
+                    <option value="rating_count">MOD_JDOWNLOADS_LIST_ORDER_RATING_COUNT</option>
+                    <option value="downloads">MOD_JDOWNLOADS_LIST_ORDER_HITS</option>
+                </field>
+                <field name="download_ordering_log" type="list" default="log_datetime" label="MOD_JDOWNLOADS_LIST_FIELD_ORDER" description="MOD_JDOWNLOADS_LIST_FIELD_ORDER_LOG_DESC" showon="modus:most_recently_downloaded">
+                    <option value="log_datetime">MOD_JDOWNLOADS_LIST_ORDER_LOG_DATETIME</option>
+                </field>
+                <field name="download_ordering_direction" type="list" default="DESC" label="MOD_JDOWNLOADS_LIST_DIRECTION" description="MOD_JDOWNLOADS_LIST_DIRECTION_DESC" showon="modus:latest,last_updated,featured,top,most_recently_downloaded,rated">
+                    <option value="DESC">MOD_JDOWNLOADS_LIST_DESCENDING</option>
+                    <option value="ASC">MOD_JDOWNLOADS_LIST_ASCENDING</option>
+                </field>
+                <field name="download_ordering_direction_related" type="list" default="ASC" label="MOD_JDOWNLOADS_LIST_DIRECTION" description="MOD_JDOWNLOADS_LIST_DIRECTION_DESC" showon="modus:related">
+                    <option value="DESC">MOD_JDOWNLOADS_LIST_DESCENDING</option>
+                    <option value="ASC">MOD_JDOWNLOADS_LIST_ASCENDING</option>
+                </field>
+                <field name="random_pool" type="number" default="0" min="0" max="999" filter="integer" label="MOD_JDOWNLOADS_LIST_RANDOM_POOL" description="MOD_JDOWNLOADS_LIST_RANDOM_POOL_DESC" showon="modus!:random" />
+                <field name="sum_view" type="number" min="0" label="MOD_JDOWNLOADS_LIST_NO_FILES_TITLE" description="MOD_JDOWNLOADS_LIST_NO_FILES_DESC"
+                    filter="integer" default="5" />
+                <field name="note_head_filter" type="note" label="MOD_JDOWNLOADS_LIST_HEAD_FILTER" />
+                <field name="catid"
+                    type="JDCategorySelectPure"
+                    addfieldprefix="JDownloads\Component\JDownloads\Administrator\Field"
+                    multiple="true"
+                    filter="intarray"
+                    class="multipleCategories"
+                    layout="joomla.form.field.list-fancy-select"
+                    size="10"
+                    default=""
+                    label="MOD_JDOWNLOADS_LIST_CAT_ID_TITLE"
+                    description="MOD_JDOWNLOADS_LIST_CAT_ID_DESC"
+                    showon="modus:latest,last_updated,featured,top,random,most_recently_downloaded,rated" />
+                <field name="category_filter" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_CAT_FILTER" description="MOD_JDOWNLOADS_LIST_CAT_FILTER_DESC" showon="modus:related">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="show_child_category_downloads" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_SELECT_CHILD" description="MOD_JDOWNLOADS_LIST_SELECT_CHILD_DESC" showon="category_filter:1[OR]modus!:related">
+                    <option value="1">MOD_JDOWNLOADS_LIST_INCLUDE</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_EXCLUDE</option>
+                </field>
+                <field name="levels" type="number" min="0" filter="integer" default="1" label="MOD_JDOWNLOADS_LIST_CAT_DEPTH" description="MOD_JDOWNLOADS_LIST_CAT_DEPTH_DESC" showon="show_child_category_downloads:1" />
+                <field name="featured_only" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_FEATURED_ONLY" description="MOD_JDOWNLOADS_LIST_FEATURED_ONLY_DESC" showon="modus:related,latest,last_updated,top,random,most_recently_downloaded,rated">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="daterange_filter" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_DATE_FILTER" description="MOD_JDOWNLOADS_LIST_DATE_FILTER_DESC" showon="modus:related">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="daterange_filter_field" type="list" default="created" label="MOD_JDOWNLOADS_LIST_DATE" description="MOD_JDOWNLOADS_LIST_DATE_DESC" showon="modus:related[AND]daterange_filter:1">
+                    <option value="created">MOD_JDOWNLOADS_LIST_CREATED_DATE</option>
+                    <option value="modified">MOD_JDOWNLOADS_LIST_MODIFIED_DATE</option>
+                    <option value="publish_up">MOD_JDOWNLOADS_LIST_PUBLISHED_FROM_DATE</option>
+                    <option value="publish_down">MOD_JDOWNLOADS_LIST_PUBLISHED_TO_DATE</option>
+                </field>
+                <field name="rating_min" type="list" default="0" label="MOD_JDOWNLOADS_LIST_RATING_MIN" description="MOD_JDOWNLOADS_LIST_RATING_MIN_DESC" showon="modus:rated">
+                    <option value="0">MOD_JDOWNLOADS_LIST_RATING_MIN_ANY</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </field>
+                <field name="note_head_texts" type="note" label="MOD_JDOWNLOADS_LIST_HEAD_TEXTS" />
+                <field name="title" type="textarea" cols="30" rows="2" default="" label="MOD_JDOWNLOADS_LIST_TITLE" description="MOD_JDOWNLOADS_LIST_TITLE_DESC" />
+                <field name="text_before" type="textarea" cols="30" rows="2" default="" label="MOD_JDOWNLOADS_LIST_TEXT_BEFORE_TITLE" description="MOD_JDOWNLOADS_LIST_TEXT_BEFORE_DESC"/>
+                <field name="text_after" type="textarea" cols="30" rows="2" default="" label="MOD_JDOWNLOADS_LIST_TEXT_AFTER_TITLE" description="MOD_JDOWNLOADS_LIST_TEXT_AFTER_DESC"/>
+            </fieldset>
+
+            <!-- ============================ Display ============================ -->
+            <fieldset name="display" label="MOD_JDOWNLOADS_LIST_DISPLAY_TITLE">
+                <field name="note1" type="note" label="MOD_JDOWNLOADS_LIST_HEAD_ITEM" />
+                <field name="sum_char" type="number" min="0" label="MOD_JDOWNLOADS_LIST_TITLE_CHAR_LENGTH_TITLE" description="MOD_JDOWNLOADS_LIST_TITLE_CHAR_LENGTH_DESC"
+                    filter="integer" default="0" />
+                <field name="short_char" type="text" default="" label="MOD_JDOWNLOADS_LIST_TITLE_REPLACE_CHAR_TITLE" description="MOD_JDOWNLOADS_LIST_TITLE_REPLACE_CHAR_DESC" maxlength="10" />
+                <field name="short_version" type="text" default="" label="MOD_JDOWNLOADS_LIST_CHAR_BEFORE_RELEASE_TITLE" description="MOD_JDOWNLOADS_LIST_CHAR_BEFORE_RELEASE_DESC" maxlength="10" />
+                <field name="detail_view" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_LINK_TO_DETAIL_TITLE" description="MOD_JDOWNLOADS_LIST_LINK_TO_DETAIL_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_tooltip" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_TOOLTIP" description="MOD_JDOWNLOADS_LIST_VIEW_TOOLTIP_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_tooltip_length" type="number" min="0" label="MOD_JDOWNLOADS_LIST_VIEW_TOOLTIP_LENGTH" description="MOD_JDOWNLOADS_LIST_VIEW_TOOLTIP_LENGTH_DESC"
+                    filter="integer" default="250" showon="view_tooltip:1" />
+                <field name="view_not_found" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_NO_ITEMS_FOUND" description="MOD_JDOWNLOADS_LIST_VIEW_NO_ITEMS_FOUND_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="note2" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_HITS" />
+                <field name="view_hits" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_SHOW_HITS_TITLE" description="MOD_JDOWNLOADS_LIST_SHOW_HITS_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="hits_label" type="text" default="" label="MOD_JDOWNLOADS_LIST_HITS_LABEL_TITLE" description="MOD_JDOWNLOADS_LIST_HITS_LABEL_DESC" showon="view_hits:1" />
+                <field name="view_hits_same_line" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_HITS_IN_THE_SAME_LINE_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_HITS_IN_THE_SAME_LINE_DESC" showon="view_hits:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="hits_alignment" type="list" default="left" label="MOD_JDOWNLOADS_LIST_HITS_ALIGN_TITLE" description="MOD_JDOWNLOADS_LIST_HITS_ALIGN_DESC" showon="view_hits:1">
+                    <option value="left">MOD_JDOWNLOADS_LIST_LEFT</option>
+                    <option value="right">MOD_JDOWNLOADS_LIST_RIGHT</option>
+                    <option value="center">MOD_JDOWNLOADS_LIST_CENTER</option>
+                </field>
+                <field name="note3" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_DATE" />
+                <field name="view_date" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_SHOW_DATE_TITLE" description="MOD_JDOWNLOADS_LIST_SHOW_DATE_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_date_same_line" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_VIEW_DATE_IN_THE_SAME_LINE_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_DATE_IN_THE_SAME_LINE_DESC" showon="view_date:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_date_text" type="text" default="" label="MOD_JDOWNLOADS_LIST_VIEW_DATE_TEXT_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_DATE_TEXT_DESC" showon="view_date:1" />
+                <field name="date_format" type="text" default="Y-m-d" label="MOD_JDOWNLOADS_LIST_DATE_FORMAT_TITLE" description="MOD_JDOWNLOADS_LIST_DATE_FORMAT_DESC" maxlength="50" showon="view_date:1" />
+                <field name="date_alignment" type="list" default="left" label="MOD_JDOWNLOADS_LIST_DATE_ALIGN_TITLE" description="MOD_JDOWNLOADS_LIST_DATE_ALIGN_DESC" showon="view_date:1">
+                    <option value="left">MOD_JDOWNLOADS_LIST_LEFT</option>
+                    <option value="right">MOD_JDOWNLOADS_LIST_RIGHT</option>
+                    <option value="center">MOD_JDOWNLOADS_LIST_CENTER</option>
+                </field>
+                <field name="note_user" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_USER" showon="modus:most_recently_downloaded" />
+                <field name="view_user" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_USER_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_USER_DESC" showon="modus:most_recently_downloaded">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_user_by" type="text" default="" label="MOD_JDOWNLOADS_LIST_VIEW_USER_BY_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_USER_BY_DESC" showon="modus:most_recently_downloaded[AND]view_user:1" />
+                <field name="view_user_name" type="text" default="" label="MOD_JDOWNLOADS_LIST_VIEW_USER_NAME_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_USER_NAME_DESC" showon="modus:most_recently_downloaded[AND]view_user:1" />
+                <field name="note_rating" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_RATING" showon="modus:rated" />
+                <field name="view_stars" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_STARS_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_STARS_DESC" showon="modus:rated">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_votes" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_VOTES_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_VOTES_DESC" showon="modus:rated">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_stars_votes_same_line" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_STARS_VOTES_SAME_LINE_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_STARS_VOTES_SAME_LINE_DESC" showon="modus:rated">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="note4" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_FILE_ICON" />
+                <field name="view_pics" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_MIME_PIC" description="MOD_JDOWNLOADS_LIST_VIEW_MIME_PIC_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_pics_size" type="number" min="0" label="MOD_JDOWNLOADS_LIST_SET_SIZE_FROM_MIME_PICS" description="MOD_JDOWNLOADS_LIST_SET_SIZE_FROM_MIME_PICS_DESC"
+                    filter="integer" default="18" showon="view_pics:1" />
+                <field name="view_pics_link" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_MIME_PIC_LINK" description="MOD_JDOWNLOADS_LIST_VIEW_MIME_PIC_LINK_DESC" showon="view_pics:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_numerical_list" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_VIEW_NUMERICAL_LIST" description="MOD_JDOWNLOADS_LIST_VIEW_NUMERICAL_LIST_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="note5" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_FILE_THUMB" />
+                <field name="view_thumbnails" type="radio" class="btn-group" default="0" label="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_thumbnails_dummy" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_DUMMY_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_DUMMY_DESC" showon="view_thumbnails:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_thumbnails_link" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_LINK_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_LINK_DESC" showon="view_thumbnails:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="view_thumbnails_size" type="number" min="0" label="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_SIZE_TITLE" description="MOD_JDOWNLOADS_LIST_VIEW_THUMBNAILS_SIZE_DESC"
+                    filter="integer" default="40" showon="view_thumbnails:1" />
+                <field name="note6" type="note" label="MOD_JDOWNLOADS_LIST_TITLE_CATS" />
+                <field name="cat_show" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TITLE" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_DESC">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="cat_show_type" type="list" default="all" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TYPE_TITLE" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_TYPE_DESC" showon="cat_show:1">
+                    <option value="all">MOD_JDOWNLOADS_LIST_CAT_SHOW_TYPE_ALL</option>
+                    <option value="containing">MOD_JDOWNLOADS_LIST_CAT_SHOW_TYPE_CONTAINING</option>
+                </field>
+                <field name="cat_show_text" type="text" default="" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_TITLE" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_DESC" showon="cat_show:1" />
+                <field name="cat_show_text_color" type="color" default="#808080" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_FONT_COLOR" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_FONT_DESC" showon="cat_show:1" />
+                <field name="cat_show_text_size" type="text" default="8pt" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_FONT_SIZE" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_FONT_DESC" maxlength="10" showon="cat_show:1" />
+                <field name="cat_show_as_link" type="radio" class="btn-group" default="1" label="MOD_JDOWNLOADS_LIST_CAT_SHOW_TEXT_AS_LINK" description="MOD_JDOWNLOADS_LIST_CAT_SHOW_AS_LINK_DESC" showon="cat_show:1">
+                    <option value="1">MOD_JDOWNLOADS_LIST_YES</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_NO</option>
+                </field>
+                <field name="note-alignment" type="note" label="MOD_JDOWNLOADS_LIST_HEAD_LAYOUT" />
+                <field name="alignment" type="list" default="left" label="MOD_JDOWNLOADS_LIST_ALIGN_TITLE" description="MOD_JDOWNLOADS_LIST_ALIGN_DESC">
+                    <option value="left">MOD_JDOWNLOADS_LIST_LEFT</option>
+                    <option value="right">MOD_JDOWNLOADS_LIST_RIGHT</option>
+                    <option value="center">MOD_JDOWNLOADS_LIST_CENTER</option>
+                </field>
+            </fieldset>
+
+            <!-- ============================ Advanced ============================ -->
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" default="default" label="MOD_JDOWNLOADS_LIST_LAYOUT_TITLE" description="MOD_JDOWNLOADS_LIST_LAYOUT_DESC" class="form-select" />
+                <field name="moduleclass_sfx" type="text" default="" label="MOD_JDOWNLOADS_LIST_CLASS_SUFFIX_TITLE" description="MOD_JDOWNLOADS_LIST_CLASS_SUFFIX_DESC" validate="CssIdentifier" />
+                <field name="spacer6" type="spacer" default="" label="MOD_JDOWNLOADS_LIST_SPACER" description="" />
+                <field name="cache" type="list" default="1" label="MOD_JDOWNLOADS_LIST_CACHE_LABEL" description="MOD_JDOWNLOADS_LIST_CACHE_DESCRIPTION">
+                    <option value="1">MOD_JDOWNLOADS_LIST_CACHE_USE_GLOBAL</option>
+                    <option value="0">MOD_JDOWNLOADS_LIST_CACHE_NO_CACHING</option>
+                </field>
+                <field name="cache_time" type="text" default="900" label="MOD_JDOWNLOADS_LIST_CACHE_TIME_LABEL" description="MOD_JDOWNLOADS_LIST_CACHE_TIME_DESCRIPTION" />
+            </fieldset>
+
+        </fields>
+    </config>
+</extension>
