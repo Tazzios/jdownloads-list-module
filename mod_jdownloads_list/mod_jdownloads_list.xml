@@ -2,12 +2,12 @@
 <extension type="module" client="site" method="upgrade">
     <name>jDownloads List</name>
     <author>Arno Betz</author>
-    <creationDate>2026-12-16</creationDate>
+    <creationDate>December 2026</creationDate>
     <copyright>(C) 2009-2026 Arno Betz. All rights reserved.</copyright>
     <license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
     <authorEmail>info@jdownloads.com</authorEmail>
     <authorUrl>www.jDownloads.com</authorUrl>
-    <version>5.0.0</version>
+    <version>0.9.0</version>
     <description>MOD_JDOWNLOADS_LIST_XML_DESCRIPTION</description>
     <files>
         <filename module="mod_jdownloads_list">mod_jdownloads_list.php</filename>
