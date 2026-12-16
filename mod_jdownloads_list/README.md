@@ -4,7 +4,7 @@ Eén jDownloads-module (Joomla 5/6, jDownloads 4.x) in plaats van de losse modul
 Related, Latest, Last Updated, Featured, Top, Most Recently Downloaded en Rated.
 Niet opgenomen: Stats, Tree, View Limits. Gebaseerd op `mod_jdownloads_related`.
 
-Het lijsttype staat in de param `modus`. De Helper heeft één `getList()` die op `modus` vertakt.
+Het lijsttype (in de interface "List presets") staat in de param `modus`. De Helper heeft één `getList()` die op `modus` vertakt.
 
 ## Tabbladen
 - **Basic**: lijsttype, sortering (per lijsttype), aantal, categorie(ën) en selectie, teksten
@@ -55,4 +55,4 @@ modulepositie en `{loadmodule mod_jdownloads_list}` in de jDownloads details-lay
 ## Installatie
 `mod_jdownloads_list` zippen (de map-inhoud in de root van de zip) en via Extensies > Installeren uploaden.
 De naam verschilt van de bestaande modules, dus de losse modules blijven staan.
-van Latest/Featured/enz. worden niet automatisch omgezet; maak per lijst een instantie van deze module aan.
+Bestaande instanties van Latest/Featured/enz. worden niet automatisch omgezet; maak per lijst een instantie van deze module aan.
