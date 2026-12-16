@@ -1,12 +1,12 @@
 # jDownloads list module
 
-Eén jDownloads-module (Joomla 5/6, jDownloads 4.x) in plaats van meerdere losse modules.
-De module zit in [`mod_jdownloads_list`](mod_jdownloads_list/README.md). Gebaseerd op `mod_jdownloads_related`.
+One jDownloads module (Joomla 5/6, jDownloads 4.x) instead of several separate modules.
+The module lives in [`mod_jdownloads_list`](mod_jdownloads_list/README.md). Based on `mod_jdownloads_related`.
 
-## Welke modules vervangt deze?
-Elke losse module is nu een preset bij **List presets**:
+## Which modules does it replace?
+Each separate module is now a preset under **List presets**:
 
-| Losse module | Preset |
+| Separate module | Preset |
 |---|---|
 | Latest | `latest` |
 | Last Updated | `last_updated` |
@@ -16,20 +16,20 @@ Elke losse module is nu een preset bij **List presets**:
 | Rated | `rated` |
 | Related | `related` |
 
-**Nieuw** (bestond niet als losse module):
-- Preset `random`: willekeurige volgorde.
-- Random pool: kies uit de eerste N downloads er een aantal willekeurig.
+**New** (not available as a separate module):
+- Preset `random`: random order.
+- Random pool: take the first N downloads and show a number of them at random.
 
-**Niet opgenomen:** Stats, Tree, View Limits.
+**Not included:** Stats, Tree, View Limits.
 
-## Voordelen
-- Eén module om in te stellen: tekst, layout, aantal en weergave op één plek, in plaats van zeven formulieren.
-- Subcategorieën meenemen (incl. diepte) bij alle presets; voorheen alleen in Related.
-- Zelf sorteerveld en richting kiezen per preset.
-- Filter "alleen uitgelichte" bij alle presets behalve Featured.
-- Minimale beoordeling bij Rated.
-- Dezelfde weergaveopties (thumbnail, categorie, tooltip, genummerde lijst, datum) bij alle presets.
-- Twee layouts (div en tabel) met één gedeelde itemweergave.
-- Talen: en-GB, nl-NL, de-DE.
+## Benefits
+- One module to configure: text, layout, count and display in one place instead of seven forms.
+- Include subcategories (with depth) for every preset; previously only in Related.
+- Choose the sort field and direction per preset.
+- "Featured only" filter for every preset except Featured.
+- Minimum rating for Rated.
+- Same display options (thumbnail, category, tooltip, numbered list, date) for every preset.
+- Two layouts (div and table) sharing one item template.
+- Languages: en-GB, nl-NL, de-DE.
 
-Zie [mod_jdownloads_list/README.md](mod_jdownloads_list/README.md) voor alle parameters.
+See [mod_jdownloads_list/README.md](mod_jdownloads_list/README.md) for all parameters.
