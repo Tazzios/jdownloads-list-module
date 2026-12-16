@@ -1,2 +1,4 @@
 source/
 dist/
+vendor/
+composer.lock
