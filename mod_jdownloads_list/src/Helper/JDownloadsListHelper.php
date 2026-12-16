@@ -12,14 +12,14 @@
 
 namespace JDownloads\Module\JDownloadsList\Site\Helper;
 
-\defined('_JEXEC') or die;
+\defined('_JEXEC') || die;
 
+use JDownloads\Component\JDownloads\Site\Helper\RouteHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
-use Joomla\Database\DatabaseInterface;
 
-use JDownloads\Component\JDownloads\Site\Helper\RouteHelper;
+use Joomla\Database\DatabaseInterface;
 
 abstract class JDownloadsListHelper
 {
@@ -71,7 +71,7 @@ abstract class JDownloadsListHelper
     {
         $modus = (string) $params->get('modus', 'latest');
 
-        return in_array($modus, self::MODES, true) ? $modus : 'latest';
+        return \in_array($modus, self::MODES, true) ? $modus : 'latest';
     }
 
     /**
@@ -167,7 +167,8 @@ abstract class JDownloadsListHelper
                 $catids = self::addChildCategories($catids, (int) $params->get('levels', 1), $appParams);
             }
             $model->setState('filter.category_id', $catids);
-        } else {
+        }
+        else {
             $model->setState('filter.category_id', '');
         }
 
@@ -175,7 +176,8 @@ abstract class JDownloadsListHelper
         if ($modus === 'related' && $id && (int) $params->get('daterange_filter', 0) === 1) {
             $column = (string) $params->get('daterange_filter_field', 'created');
             $column = preg_replace('/^a\./', '', $column);
-            if (!in_array($column, self::DATE_COLUMNS, true)) {
+
+            if (!\in_array($column, self::DATE_COLUMNS, true)) {
                 $column = 'created';
             }
 
@@ -199,15 +201,18 @@ abstract class JDownloadsListHelper
 
         $orderParam = ['related' => 'download_ordering_related', 'last_updated' => 'download_ordering_updated', 'top' => 'download_ordering_top'][$modus] ?? 'download_ordering';
         $chosen = (string) $params->get($orderParam, '');
-        if ($chosen !== '' && in_array($chosen, self::MODEL_ORDER_COLUMNS, true)) {
+
+        if ($chosen !== '' && \in_array($chosen, self::MODEL_ORDER_COLUMNS, true)) {
             $ordering  = $chosen;
             $direction = 'ASC';
-            if (in_array($chosen, ['a.downloads', 'a.created', 'a.modified'], true)) {
+
+            if (\in_array($chosen, ['a.downloads', 'a.created', 'a.modified'], true)) {
                 $direction = 'DESC';
             }
         }
         $dir = strtoupper((string) $params->get($modus === 'related' ? 'download_ordering_direction_related' : 'download_ordering_direction', ''));
-        if (in_array($dir, ['ASC', 'DESC'], true)) {
+
+        if (\in_array($dir, ['ASC', 'DESC'], true)) {
             $direction = $dir;
         }
 
@@ -215,6 +220,7 @@ abstract class JDownloadsListHelper
         $model->setState('list.direction', $direction);
 
         $items = $model->getItems();
+
         if (!$items) {
             return [];
         }
@@ -248,14 +254,16 @@ abstract class JDownloadsListHelper
         $logs_model->setState('filter.type', 1);          // 1 = download, 2 = upload
         $logs_model->setState('list.ordering', 'a.log_datetime');
         $dir = strtoupper((string) $params->get('download_ordering_direction', ''));
-        $logs_model->setState('list.direction', in_array($dir, ['ASC', 'DESC'], true) ? $dir : 'DESC');
+        $logs_model->setState('list.direction', \in_array($dir, ['ASC', 'DESC'], true) ? $dir : 'DESC');
 
         $logs = $logs_model->getItems();
+
         if (!$logs) {
             return [];
         }
 
         $log_ids = [];
+
         foreach ($logs as $log) {
             $log_ids[] = (int) $log->log_file_id;
         }
@@ -270,6 +278,7 @@ abstract class JDownloadsListHelper
         $model->setState('filter.language', $app->getLanguageFilter());
         $model->setState('filter.category_id', $catids ?: '');
         $model->setState('filter.log_id', implode(',', array_unique($log_ids)));
+
         if ($params->get('featured_only', 0)) {
             $model->setState('filter.featured', 'only');
         }
@@ -277,19 +286,23 @@ abstract class JDownloadsListHelper
         $model->setState('list.direction', 'ASC');
 
         $downloads = $model->getItems();
+
         if (!$downloads) {
             return [];
         }
 
         $by_id = [];
+
         foreach ($downloads as $download) {
             $by_id[(int) $download->id] = $download;
         }
 
         // Merge in the order of the log (newest first)
         $items = [];
+
         foreach ($logs as $log) {
             $file_id = (int) $log->log_file_id;
+
             if (!isset($by_id[$file_id])) {
                 continue;   // not found, or the user is not allowed to see it
             }
@@ -300,7 +313,7 @@ abstract class JDownloadsListHelper
             $item->username       = isset($log->username) ? $log->username : '';
             $items[]              = $item;
 
-            if (count($items) >= $limit) {
+            if (\count($items) >= $limit) {
                 break;
             }
         }
@@ -353,10 +366,12 @@ abstract class JDownloadsListHelper
         if ($user->id > 0) {
             if ($is_admin) {
                 $query->where('((a.access IN (' . $groups . ') AND a.user_access = 0) OR (a.access != 0 AND a.user_access != 0))');
-            } else {
+            }
+            else {
                 $query->where('((a.access IN (' . $groups . ') AND a.user_access = 0) OR (a.access != 0 AND a.user_access = ' . (int) $user->id . '))');
             }
-        } else {
+        }
+        else {
             $query->where('a.access IN (' . $groups . ')');
         }
 
@@ -373,19 +388,23 @@ abstract class JDownloadsListHelper
 
         // Ordering: star value, number of votes or hits (default: star value)
         $chosen = (string) $params->get('download_ordering_rated', '');
+
         if ($chosen === 'rating_count') {
             $first = 'rating_count';
-        } elseif ($chosen === 'ratenum') {
+        }
+        elseif ($chosen === 'ratenum') {
             $first = 'ratenum';
-        } elseif ($chosen === 'downloads') {
+        }
+        elseif ($chosen === 'downloads') {
             $first = 'a.downloads';
-        } else {
+        }
+        else {
             $first = 'ratenum';
         }
         $second = ($first === 'ratenum') ? 'rating_count' : 'ratenum';
 
         $dir = strtoupper((string) $params->get('download_ordering_direction', ''));
-        $dir = in_array($dir, ['ASC', 'DESC'], true) ? $dir : 'DESC';
+        $dir = \in_array($dir, ['ASC', 'DESC'], true) ? $dir : 'DESC';
 
         $query->order($first . ' ' . $dir)->order($second . ' DESC');
 
@@ -415,6 +434,7 @@ abstract class JDownloadsListHelper
 
             if ($cats) {
                 $parent_level = $categories->getParent() ? $categories->getParent()->level : 0;
+
                 foreach ($cats as $category) {
                     if (($category->level - $parent_level) <= $levels) {
                         $all[] = (int) $category->id;
@@ -449,12 +469,13 @@ abstract class JDownloadsListHelper
 
             // Make sure all the properties exist that the layouts use
             foreach (['menuf_itemid', 'menuc_cat_itemid', 'language', 'images', 'release', 'description',
-                      'category_title', 'category_cat_dir_parent', 'category_cat_dir', 'file_pic',
-                      'url_download', 'other_file_id', 'extern_file', 'username'] as $property) {
+                'category_title', 'category_cat_dir_parent', 'category_cat_dir', 'file_pic',
+                'url_download', 'other_file_id', 'extern_file', 'username'] as $property) {
                 if (!isset($item->$property)) {
                     $item->$property = '';
                 }
             }
+
             if (!isset($item->downloads)) {
                 $item->downloads = 0;
             }
@@ -475,7 +496,7 @@ abstract class JDownloadsListHelper
             $result[] = $item;
         }
 
-        return array_slice($result, 0, max(1, $limit));
+        return \array_slice($result, 0, max(1, $limit));
     }
 
     /**
@@ -542,7 +563,7 @@ abstract class JDownloadsListHelper
         $end   = strpos($msg, '{/' . $lang_key . '}');
 
         if ($start !== false && $end !== false) {
-            $start += strlen($lang_key) + 2;
+            $start += \strlen($lang_key) + 2;
 
             return substr($msg, $start, $end - $start);
         }
@@ -559,12 +580,15 @@ abstract class JDownloadsListHelper
         if ($dec_point === null) {
             $dec_point = Text::_('DECIMALS_SEPARATOR');
         }
+
         if ($thousands_sep === null) {
             $thousands_sep = Text::_('THOUSANDS_SEPARATOR');
         }
+
         if (!$dec_point) {
             $dec_point = '.';
         }
+
         if (!$thousands_sep) {
             $thousands_sep = ',';
         }

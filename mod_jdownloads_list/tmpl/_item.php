@@ -11,13 +11,13 @@
 * Out: $r (array of html parts)
 */
 
-defined('_JEXEC') or die;
-
-use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Language\Text;
-use Joomla\String\StringHelper;
+\defined('_JEXEC') || die;
 
 use JDownloads\Module\JDownloadsList\Site\Helper\JDownloadsListHelper;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+
+use Joomla\String\StringHelper;
 
 $r = [
     'link'      => '',
@@ -35,7 +35,8 @@ $item_release = $item->release;
 
 // Shorten the title when required
 if ($sum_char > 0) {
-    $total = strlen($item_title) + strlen($item_release) + strlen($short_version) + 1;
+    $total = \strlen($item_title) + \strlen($item_release) + \strlen($short_version) + 1;
+
     if ($total > $sum_char) {
         $item_title   = StringHelper::substr($item_title, 0, $sum_char) . $short_char;
         $item_release = '';
@@ -47,6 +48,7 @@ $r['link'] = $link;
 
 // Icon
 $files_pic = '';
+
 if ($view_pics && $item->file_pic != '') {
     $pic_size  = (int) $view_pics_size;
     $pic_start = $view_pics_link ? '<a href="' . $link . '">' : '';
@@ -57,6 +59,7 @@ if ($view_pics && $item->file_pic != '') {
 
 // Numerical list
 $number = '';
+
 if ($view_numerical_list) {
     $num++;
     $number = $num . '. ';
@@ -64,6 +67,7 @@ if ($view_numerical_list) {
 
 // Title, version and tooltip with the description
 $version_msg = '';
+
 if ($item_release) {
     $version_msg = '&nbsp;' . $short_version . $item_release;
 }
@@ -78,7 +82,8 @@ if ($view_tooltip && $description != '') {
 
     $link_text = '<a href="' . $link . '" aria-describedby="' . $tip_id . '">' . $title_esc . '</a>' . $version_msg
                . '<div role="tooltip" id="' . $tip_id . '">' . $tooltip . '</div>';
-} else {
+}
+else {
     $link_text = '<a href="' . $link . '">' . $item_title . '</a>' . $version_msg;
 }
 
@@ -103,6 +108,7 @@ if ($modus === 'rated' && ($view_stars || $view_votes)) {
         $rating   .= '<span><img src="' . $image_dir . 'star' . $num_stars . '.png" width="70" height="14" style="vertical-align:top;border:0;" alt="star'
                    . $num_stars . '-' . $i . '"/></span>';
     }
+
     if ($view_votes) {
         $votes_text = ((int) $item->rating_count === 1) ? Text::_('MOD_JDOWNLOADS_LIST_JDVOTE_VOTE') : Text::_('MOD_JDOWNLOADS_LIST_JDVOTE_VOTES');
         $rating    .= '<span style="font-size:95%;">&nbsp;' . (int) $item->rating_count . ' ' . $votes_text . '</span>';
@@ -114,6 +120,7 @@ if ($modus === 'rated' && ($view_stars || $view_votes)) {
 // User name (mode 'most_recently_downloaded')
 if ($modus === 'most_recently_downloaded' && $view_user) {
     $user_name = $item->username ?: $view_user_name;
+
     if ($user_name) {
         $r['user'] = ($view_user_by ? $view_user_by . '&nbsp;' : '') . htmlspecialchars($user_name, ENT_QUOTES, 'UTF-8');
     }
@@ -122,6 +129,7 @@ if ($modus === 'most_recently_downloaded' && $view_user) {
 // First screenshot as thumbnail
 if ($view_thumbnails) {
     $first_image = '';
+
     if ($item->images) {
         $images      = explode('|', $item->images);
         $first_image = $images[0];
@@ -134,7 +142,8 @@ if ($view_thumbnails) {
     if ($first_image) {
         $r['thumbnail'] = $pic_start . '<img class="img jd_module_thumbnail" src="' . $thumbfolder . $first_image . '" style="text-align:top;padding:5px;border:'
                         . $border . ';" width="' . $size . '" height="' . $size . '" alt="' . htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8') . '-' . $i . '"/>' . $pic_end;
-    } elseif ($view_thumbnails_dummy) {
+    }
+    elseif ($view_thumbnails_dummy) {
         $r['thumbnail'] = $pic_start . '<img class="img jd_module_thumbnail" src="' . $thumbfolder . 'no_pic.png" style="text-align:top;padding:5px;border:'
                         . $border . ';" width="' . $size . '" height="' . $size . '" alt="no_pic-' . $i . '"/>' . $pic_end;
     }
@@ -143,6 +152,7 @@ if ($view_thumbnails) {
 // Category
 if ($cat_show && $item->catid > 1) {
     $cat_name = $item->category_title;
+
     if ($cat_show_type !== 'containing' && $item->category_cat_dir_parent) {
         $cat_name = $item->category_cat_dir_parent . '/' . $cat_name;
     }
