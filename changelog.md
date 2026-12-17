@@ -1,4 +1,4 @@
-Unreleased
+v0.9.1 December 2026  
 Fix: Most Recently Downloaded now includes subcategories when that option is set
 Fix: Invalid CSS in the thumbnail style
 

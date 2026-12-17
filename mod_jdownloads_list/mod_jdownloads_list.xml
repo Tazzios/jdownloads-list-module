@@ -7,7 +7,7 @@
     <license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
     <authorEmail>info@jdownloads.com</authorEmail>
     <authorUrl>www.jDownloads.com</authorUrl>
-    <version>0.9.0</version>
+    <version>0.9.1</version>
     <description>MOD_JDOWNLOADS_LIST_XML_DESCRIPTION</description>
     <files>
         <filename module="mod_jdownloads_list">mod_jdownloads_list.php</filename>
