@@ -152,7 +152,7 @@ if ($moduleclass_sfx != '') {
 
 $thumbfolder = Uri::base() . 'images/jdownloads/screenshots/thumbnails/';
 $image_dir   = Uri::root(true) . '/modules/mod_jdownloads_list/mod_jdownloads_images/';
-$border      = '';
+$border      = '0';
 
 // Layout. The old 'alternate' layouts of jD 3.2 are replaced by the default layout.
 $layout = $params->get('layout', 'default');

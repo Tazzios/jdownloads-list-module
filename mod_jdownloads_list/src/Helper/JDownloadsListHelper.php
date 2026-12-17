@@ -245,6 +245,11 @@ abstract class JDownloadsListHelper
         $limit     = self::getLimit($params);
         $total     = $limit + 50;     // some reserve: logs of deleted/unauthorised downloads are dropped
 
+        // Include the downloads of the child categories
+        if ($catids && $params->get('show_child_category_downloads', 0) && (int) $params->get('levels', 0) > 0) {
+            $catids = self::addChildCategories($catids, (int) $params->get('levels', 1), $appParams);
+        }
+
         $mvc = $app->bootComponent('com_jdownloads')->getMVCFactory();
 
         $logs_model = $mvc->createModel('Logs', 'Administrator', ['ignore_request' => true]);
